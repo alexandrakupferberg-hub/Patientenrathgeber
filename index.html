@@ -52,7 +52,7 @@ body.tabmode header.hero:not(.show){display:none}
 .navin a{flex:none;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
 .navin a:hover{background:var(--pale)}
 .navin a.on,.navin a.on:hover{background:var(--band);color:#fff}
-@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}.navsub{flex-wrap:wrap;overflow:visible}}
 .navin .nsp{flex:1 0 12px}
 .navin a.sm{font-weight:500;font-size:14px;color:var(--muted,#555)}
 .navsub{display:flex;gap:4px;max-width:calc(1240px + 10vw);margin:0 auto;padding:0 max(5vw,16px) 6px}
@@ -60,7 +60,8 @@ body.tabmode header.hero:not(.show){display:none}
 .navsub a{flex:none;padding:6px 11px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;border:1px solid var(--line)}
 .navsub a:hover{background:var(--pale)}
 .navsub a.on{background:var(--pale);border-color:var(--band);font-weight:700}
-@media(max-width:899px){.navin{padding:4px 12px}.navin a{padding:8px 10px;font-size:14.5px}.navsub{padding:2px 12px 8px;gap:6px;scrollbar-width:none}.navsub::-webkit-scrollbar{display:none}.navsub a{font-size:13.5px;padding:6px 10px}}
+.navsub{padding-top:4px;padding-bottom:10px;gap:8px}.navsub a{background:var(--pale);border:1.5px solid var(--band);color:var(--band);font-weight:600;box-shadow:0 2px 0 rgba(0,0,0,.12);padding:7px 14px}.navsub a:hover{background:#fff}.navsub a.on,.navsub a.on:hover{background:var(--band);color:#fff;border-color:var(--band);box-shadow:none}.navsub a:active{transform:translateY(1px);box-shadow:none}
+@media(max-width:899px){.navin{padding:4px 12px}.navin a{padding:8px 10px;font-size:14.5px}.navsub{padding:4px 12px 10px;gap:8px;scrollbar-width:none}.navsub::-webkit-scrollbar{display:none}.navsub a{font-size:14px;padding:7px 13px}}
 </style>
 <nav class="nav" aria-label="Abschnitte"><div class="navin scroll"><a href="#kurz" data-g="0">Überblick</a><a href="#koerper" data-g="1">Wie es wirkt</a><a href="#passt" data-g="2">Wann kommt es in Frage?</a><a href="#menge" data-g="3">Einnahme</a><a href="#sicherheit" data-g="4">Risiken</a><a href="#kosten" data-g="5">Rezept und Kosten</a><a href="#quiz" data-g="6">Mythen und Fakten</a><span class="nsp"></span><a class="sm" href="#leitfaden" data-g="s0">Ganzer Ratgeber</a><a class="sm" href="#glossar" data-g="s1">Fachbegriffe</a><a class="sm" href="#autorin" data-g="s2">Über uns</a><a class="sm" href="#quellen" data-g="s3">Quellen</a></div><div class="navsub scroll" id="navsub" hidden></div></nav>
 
