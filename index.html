@@ -1690,5 +1690,135 @@ html.tl-js .tl-it.tl-in{opacity:1;transform:none}
  // safety: anything still hidden after 4 s near viewport gets shown on scroll end
  window.addEventListener('beforeprint',function(){document.querySelectorAll('.tl-it').forEach(function(e){e.classList.add('tl-in')})});
 })();
-</script><style id="noanlauf">#navsub:has(> :only-child){display:none}</style><script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js");</script></body>
+</script><style id="noanlauf">#navsub:has(> :only-child){display:none}</style><style id="ux">
+a.skip{position:absolute;left:-999px;top:8px;z-index:100;background:#1f5c3f;color:#fff;padding:10px 16px;border-radius:10px}
+a.skip:focus{left:12px}
+:focus-visible{outline:3px solid #d4a62a!important;outline-offset:2px;border-radius:6px}
+#uxbar{position:fixed;left:0;top:0;height:3px;width:0;background:#1f5c3f;z-index:60;transition:width .15s linear;pointer-events:none}
+#uxtop{position:fixed;right:18px;bottom:18px;z-index:55;width:48px;height:48px;border-radius:50%;border:0;background:#1f5c3f;color:#fff;font-size:22px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s;pointer-events:none}
+#uxtop.on{opacity:1;transform:none;pointer-events:auto}
+main p,main li{font-size:max(1em,17px)}
+details.rm>summary{display:inline-flex!important;align-items:center;gap:6px;padding:7px 14px;border:1.5px solid #cfe3d6;border-radius:999px;background:#fff;font-size:15px!important;margin:10px 0 4px}
+details.rm>summary:hover{background:#eef5f1}
+details.rm[open]>summary{display:none!important}
+.start3 a{position:relative;padding-right:46px!important;transition:transform .15s,box-shadow .15s,border-color .15s}
+.start3 a::after{content:"→";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:22px;color:#1f5c3f}
+.start3 a:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(31,92,63,.12)}
+.subnext a{padding:14px 20px!important;font-size:17px;border-radius:14px!important}
+.subnext a:not(.sn-prev){background:#1f5c3f;color:#fff!important;border-color:#1f5c3f!important}
+.subnext a:not(.sn-prev):hover{background:#2f7d5a!important}
+.navsub a{padding:8px 14px!important}
+@media(max-width:760px){.navsub{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);scroll-snap-type:x proximity}.navsub a{scroll-snap-align:start;padding:10px 14px!important;font-size:15px!important}#uxtop{right:12px;bottom:12px}}
+.gl-t{border:0;border-bottom:1.5px dotted #2f7d5a;cursor:help;background:none;font:inherit;color:inherit;padding:0}
+#gltip{position:absolute;z-index:70;max-width:300px;background:#22302a;color:#fff;font-size:15px;line-height:1.45;padding:12px 14px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+#gltip b{display:block;color:#cfe3d6;margin-bottom:3px}
+#gltip[hidden]{display:none}
+@media print{#uxbar,#uxtop,#gltip{display:none!important}.gl-t{border:0}}
+</style><script id="ux-js">
+(function(){
+ var m=document.querySelector('main'); if(m&&!m.id)m.id='inhalt';
+ var sk=document.createElement('a');sk.className='skip';sk.href='#inhalt';sk.textContent='Zum Inhalt springen';document.body.insertBefore(sk,document.body.firstChild);
+ var bar=document.createElement('div');bar.id='uxbar';document.body.appendChild(bar);
+ var top=document.createElement('button');top.id='uxtop';top.type='button';top.setAttribute('aria-label','Nach oben');top.textContent='↑';document.body.appendChild(top);
+ top.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+ function onS(){var h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?Math.min(100,scrollY/h*100):0)+'%';top.classList.toggle('on',scrollY>700)}
+ addEventListener('scroll',onS,{passive:true});addEventListener('resize',onS);onS();
+ // keep active sub pill visible on small screens
+ var ns=document.getElementById('navsub');
+ if(ns)new MutationObserver(function(){var a=ns.querySelector('a.on,a[aria-current]');if(a&&a.scrollIntoView)a.scrollIntoView({block:'nearest',inline:'center'})}).observe(ns,{subtree:true,attributes:true,attributeFilter:['class','aria-current'],childList:true});
+ // glossary tooltips
+ var dl=document.querySelectorAll('#glossar dt');var terms=[];
+ dl.forEach(function(dt){var dd=dt.nextElementSibling;if(!dd||dd.tagName!=='DD')return;var d=dd.textContent.trim();
+   dt.textContent.split(/,\s*/).forEach(function(t){t=t.replace(/\s*\(.*?\)\s*/g,'').trim();if(t.length<5||/^(THC|CBD|Cannabis)$/i.test(t))return;terms.push([t,d,dt.textContent.trim()])})});
+ if(!terms.length)return;
+ terms.sort(function(a,b){return b[0].length-a[0].length});
+ function esc(x){return x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+ var re=new RegExp('(^|[^A-Za-zÄÖÜäöüß0-9-])('+terms.map(function(t){return esc(t[0])}).join('|')+')(?![A-Za-zÄÖÜäöüß0-9])');
+ var map={};terms.forEach(function(t){if(!map[t[0]])map[t[0]]=t});
+ document.querySelectorAll('main section>.wrap').forEach(function(w){
+   if(w.closest('#glossar,#quellen,#autorin'))return;
+   var used={},n=0;
+   var tw=document.createTreeWalker(w,NodeFilter.SHOW_TEXT,{acceptNode:function(x){var pe=x.parentElement;if(!pe||pe.closest('h1,h2,h3,h4,svg,a,button,summary,label,select,option,script,style,.sb,.gl-t,table,input,.bars,figure figcaption .src,nav'))return NodeFilter.FILTER_REJECT;return pe.closest('p,li,dd')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+   var nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+   nodes.forEach(function(tn){if(n>=25)return;var mm=re.exec(tn.nodeValue);if(!mm)return;var term=mm[2];if(used[term])return;used[term]=1;n++;
+     var i=mm.index+mm[1].length;var after=tn.splitText(i);after.splitText(term.length);
+     var b=document.createElement('button');b.type='button';b.className='gl-t';b.textContent=term;b.dataset.t=map[term][2];b.dataset.d=map[term][1];b.setAttribute('aria-label',term+': Erklärung anzeigen');
+     after.parentNode.replaceChild(b,after)});
+ });
+ var tip=document.createElement('div');tip.id='gltip';tip.hidden=true;tip.setAttribute('role','tooltip');document.body.appendChild(tip);var cur=null;
+ function show(b){var r=b.getBoundingClientRect();tip.innerHTML='';var h=document.createElement('b');h.textContent=b.dataset.t;tip.appendChild(h);tip.appendChild(document.createTextNode(b.dataset.d));tip.hidden=false;
+   var x=Math.max(8,Math.min(scrollX+r.left,scrollX+innerWidth-tip.offsetWidth-8));tip.style.left=x+'px';tip.style.top=(scrollY+r.bottom+8)+'px';cur=b}
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.gl-t');if(b){e.preventDefault();if(cur===b&&!tip.hidden){tip.hidden=true;cur=null}else show(b);return}if(!tip.contains(e.target)){tip.hidden=true;cur=null}});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'){tip.hidden=true;cur=null}});
+ addEventListener('scroll',function(){if(!tip.hidden&&cur){var r=cur.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight){tip.hidden=true;cur=null}}},{passive:true});
+})();
+</script><style id="search">
+.navin button.srch{flex:none;display:inline-flex;align-items:center;gap:6px;padding:9px 12px;border-radius:999px;border:1.5px solid #cfe3d6;background:#fff;color:#1f5c3f;font:inherit;font-weight:600;font-size:15px;cursor:pointer;margin-right:6px}
+.navin button.srch:hover{background:#eef5f1}
+.navin button.srch svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+#srchov{position:fixed;inset:0;z-index:90;background:rgba(20,35,27,.45);display:flex;justify-content:center;align-items:flex-start;padding:8vh 14px 14px}
+#srchov[hidden]{display:none}
+#srchbox{width:min(680px,100%);max-height:84vh;display:flex;flex-direction:column;background:#fff;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:hidden}
+#srchbox .sh{display:flex;gap:10px;align-items:center;padding:14px 16px;border-bottom:1px solid #e3ece6}
+#srchbox input{flex:1;font:inherit;font-size:18px;border:0;outline:0;padding:6px 2px;min-width:0}
+#srchbox .sx{border:0;background:#eef5f1;color:#1f5c3f;border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+#srchres{overflow:auto;padding:6px 8px 12px}
+#srchres a{display:block;padding:12px 12px;border-radius:12px;text-decoration:none;color:#22302a}
+#srchres a:hover,#srchres a.k{background:#eef5f1}
+#srchres a b{display:block;color:#1f5c3f;font-size:16px;margin-bottom:2px}
+#srchres a small{display:block;color:#6b7a71;font-size:12.5px;margin-bottom:3px}
+#srchres a span{font-size:15px;line-height:1.45}
+#srchres mark{background:#f5e3a6;color:inherit;border-radius:3px;padding:0 1px}
+#srchres p{color:#6b7a71;padding:14px 12px;margin:0}
+@media print{#srchov,.navin button.srch{display:none!important}}
+</style><script id="search-js">
+(function(){
+ var ov,inp,res,idx=null,sel=-1;
+ function norm(t){return t.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss')}
+ function grp(el){var sc=el.closest('section');if(!sc)return '';var w=[...document.querySelectorAll('.navin a')].find(function(a){return a.classList.contains('on')});return ''}
+ function build(){idx=[];var n=0;
+   document.querySelectorAll('main section').forEach(function(sc){
+     if(sc.id==='quellen')return;
+     var h2=sc.querySelector('h2');var h2t=h2?h2.textContent.trim():'';
+     var lastH=h2t;
+     sc.querySelectorAll('h2,h3,h4,p,li,dd,dt,figcaption>p,summary').forEach(function(el){
+       if(el.closest('svg,.sb,nav,#srchov,script,style,button'))return;
+       if(/^H/.test(el.tagName)){lastH=el.textContent.trim()}
+       var t=el.textContent.replace(/\s+/g,' ').trim();if(t.length<3)return;
+       if(el.querySelector('p,li'))return;
+       if(!el.id)el.id='sx'+(n++);
+       idx.push({el:el,t:t,n:norm(t),h:/^H/.test(el.tagName)?h2t:lastH,isH:/^H/.test(el.tagName)})});
+   })}
+ function hl(t,q){var nt=norm(t);var i=nt.indexOf(q);if(i<0)return esc(t.slice(0,160));var a=Math.max(0,i-60),b=Math.min(t.length,i+q.length+90);
+   return (a>0?'… ':'')+esc(t.slice(a,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length,b))+(b<t.length?' …':'')}
+ function esc(x){return x.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ function run(){var q=norm(inp.value.trim());res.innerHTML='';sel=-1;if(q.length<2){res.innerHTML='<p>Geben Sie ein Stichwort ein, zum Beispiel «Auto», «Schlaf» oder «Kosten».</p>';return}
+   if(!idx)build();var hits=idx.filter(function(x){return x.n.indexOf(q)>=0});
+   hits.sort(function(a,b){return (b.isH-a.isH)});
+   var seen={},out=[];hits.forEach(function(x){var k=x.h+'|'+x.t.slice(0,60);if(seen[k])return;seen[k]=1;out.push(x)});
+   if(!out.length){res.innerHTML='<p>Nichts gefunden. Versuchen Sie ein anderes Wort.</p>';return}
+   out.slice(0,40).forEach(function(x){var a=document.createElement('a');a.href='#'+x.el.id;
+     a.innerHTML=(x.h&&!x.isH?'<small>'+esc(x.h)+'</small>':'')+(x.isH?'<b>'+hl(x.t,q)+'</b>':'<span>'+hl(x.t,q)+'</span>');
+     a.addEventListener('click',function(e){e.preventDefault();go(x.el)});res.appendChild(a)});
+   if(out.length>40){var p=document.createElement('p');p.textContent=(out.length-40)+' weitere Treffer. Bitte genauer suchen.';res.appendChild(p)}}
+ function go(el){close();var d=el.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details')}
+   try{window.__nav&&window.__nav.go(el.id,false)}catch(e){}
+   setTimeout(function(){el.classList.add('tl-in');var y=el.getBoundingClientRect().top+scrollY-140;window.scrollTo({top:y,behavior:'smooth'});el.style.transition='background .6s';el.style.background='#f5e3a6';setTimeout(function(){el.style.background=''},1600)},350)}
+ function open(){ov.hidden=false;inp.value='';run();setTimeout(function(){inp.focus()},30)}
+ function close(){ov.hidden=true}
+ function setup(){
+   ov=document.createElement('div');ov.id='srchov';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Suche');
+   ov.innerHTML='<div id="srchbox"><div class="sh"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f5c3f" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" placeholder="Suchen, zum Beispiel Auto, Schlaf, Kosten" aria-label="Suchbegriff"><button type="button" class="sx">Schliessen</button></div><div id="srchres"></div></div>';
+   document.body.appendChild(ov);inp=ov.querySelector('input');res=ov.querySelector('#srchres');
+   inp.addEventListener('input',run);ov.querySelector('.sx').addEventListener('click',close);
+   ov.addEventListener('click',function(e){if(e.target===ov)close()});
+   inp.addEventListener('keydown',function(e){var L=res.querySelectorAll('a');if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!L.length)return;sel=(sel+(e.key==='ArrowDown'?1:-1)+L.length)%L.length;L.forEach(function(a,i){a.classList.toggle('k',i===sel)});L[sel].scrollIntoView({block:'nearest'})}if(e.key==='Enter'){var a=L[sel>=0?sel:0];if(a)a.click()}});
+   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)close();if((e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))||((e.ctrlKey||e.metaKey)&&e.key==='k')){e.preventDefault();open()}});
+   function addBtn(){var nv=document.querySelector('.navin');if(!nv||nv.querySelector('.srch'))return !!nv;var b=document.createElement('button');b.type='button';b.className='srch';b.setAttribute('aria-label','Suchen');
+     b.innerHTML='<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Suchen';b.addEventListener('click',open);nv.insertBefore(b,nv.firstChild);return true}
+   if(!addBtn()){var t=setInterval(function(){if(addBtn())clearInterval(t)},200);setTimeout(function(){clearInterval(t)},5000)}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();
+})();
+</script><style id="noline">main section>.wrap.tl{padding-left:0!important}main section>.wrap.tl::before,.tl-it::before{display:none!important}@media (max-width:700px){main section>.wrap.tl{padding-left:0!important}}</style><script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js");</script></body>
 </html>
