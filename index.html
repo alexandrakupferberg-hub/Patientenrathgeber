@@ -1867,5 +1867,24 @@ main a.r,.box.kurz a.r,main li a.r{font-size:.68em!important;color:#8c9a91!impor
  #uxbar{left:250px}
 }
 @media print{body{padding-left:0}}
-</style><script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js");</script></body>
+</style><style id="sidesub">
+@media (min-width:1100px){
+ .navin #navsub{display:flex!important;flex-direction:column;gap:1px;margin:2px 0 8px 14px;padding:2px 0 2px 10px!important;border-left:2px solid #cfe3d6;max-width:none;overflow:visible;-webkit-mask-image:none!important;mask-image:none!important;background:transparent;position:static}
+ .navin #navsub[hidden],.navin #navsub:has(> :only-child){display:none!important}
+ .navin #navsub a{flex:none;display:block;white-space:normal;padding:6px 10px!important;font-size:14px!important;font-weight:500;border:0!important;border-radius:8px;background:transparent!important;color:#3b4a41;box-shadow:none!important;min-height:0!important}
+ .navin #navsub a:hover{background:#e6f0ea!important}
+ .navin #navsub a.on,.navin #navsub a[aria-current]{color:#1f5c3f!important;font-weight:700;background:#e6f0ea!important}
+ .nav{border-bottom:0!important}
+}
+</style><script id="sidesub-js">
+(function(){var mq=matchMedia('(min-width:1100px)');var home=null,sub=null,nav=null;
+ function place(){sub=sub||document.getElementById('navsub');nav=nav||document.querySelector('.navin');if(!sub||!nav)return;
+  if(!home){home=document.createComment('navsub');sub.parentNode.insertBefore(home,sub)}
+  if(mq.matches){var a=nav.querySelector(':scope > a.on');if(a){if(a.nextSibling!==sub)a.after(sub)}else if(sub.parentNode===nav){home.after(sub)}}
+  else if(sub.parentNode===nav){home.parentNode.insertBefore(sub,home.nextSibling)}}
+ function go(){place();var n=document.querySelector('.navin');if(n)new MutationObserver(function(){place()}).observe(n,{attributes:true,subtree:false,attributeFilter:['class'],childList:false});
+  document.querySelectorAll('.navin > a').forEach(function(a){new MutationObserver(place).observe(a,{attributes:true,attributeFilter:['class']})});
+  mq.addEventListener?mq.addEventListener('change',place):mq.addListener(place)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,50)});else setTimeout(go,50)})();
+</script><script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js");</script></body>
 </html>
