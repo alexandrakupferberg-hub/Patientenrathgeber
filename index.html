@@ -1566,5 +1566,69 @@ details.qd{border-top:1px solid var(--line);padding:6px 0}
 details.qd:last-of-type{border-bottom:1px solid var(--line)}
 details.qd>summary{cursor:pointer;font-weight:800;font-size:19px;padding:12px 0;color:var(--band)}
 #u-quiz{margin-top:40px}
-</style><script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js");</script></body>
+</style><style id="balance-css">
+.bx-full{grid-column:1/-1!important}
+.bx-full figure img,.bx-full .sb-svg,.bx-full>img{max-width:760px;margin-left:auto;margin-right:auto}
+.bx-full>.sb,.bx-full figure .sb{max-width:900px}
+.bx-grid{grid-auto-flow:row dense}
+.bx-cols{column-count:2;column-gap:36px}.bx-cols>:is(h3,h4):first-child{column-span:all}.bx-cols>*{break-inside:avoid}
+.bx-full .sb-svg,.bx-full figure img{max-width:560px!important}
+.bx-full .sb{max-width:760px}
+.bx-2c{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:36px;row-gap:0;align-items:start;align-content:start}
+.bx-2c>*{grid-column:1}
+.bx-2c>:is(h3,h4,.fh,.ico,.hd):first-child{grid-column:1/-1}
+.bx-2c figure{display:contents}
+.bx-2c figure>:is(.sb,svg,a,img,.fh,.vin){grid-column:2;grid-row:2/span 12}
+.bx-2c figure>figcaption{grid-column:1}
+.bx-2c>:is(.sb,svg,a){grid-column:2;grid-row:2/span 12}
+.bx-2c>:is(.fh,h3):first-child{grid-column:1/-1}
+</style>
+<script id="balance">
+(function(){
+ function cols(g){var t=getComputedStyle(g).gridTemplateColumns;if(!t||t==='none')return 1;return t.split(' ').filter(function(x){return parseFloat(x)>40}).length}
+ function isBox(k){return k.tagName==='FIGURE'||k.tagName==='DETAILS'||k.classList.contains('card')||!!k.querySelector(':scope>h3,:scope>h4,:scope>figure')}
+ function candidates(){var out=[];document.querySelectorAll('main section div, main section ul').forEach(function(g){
+   if([].some.call(g.classList,function(c){return /^(sb-|dots|qz|gls|pbars|dg|calc|vt-in)/.test(c)}))return;
+   if(g.closest('.sb,svg,.proto,.pbody'))return;
+   var cs=getComputedStyle(g);if(cs.display.indexOf('grid')<0)return;
+   var kids=[].filter.call(g.children,function(k){return k.tagName!=='SCRIPT'&&k.tagName!=='STYLE'});
+   if(kids.length<2||kids.length>14)return;
+   var nb=kids.filter(isBox).length;if(nb<2||nb<kids.length*0.6)return;
+   out.push(g)});return out}
+ function seq(kids){return kids.some(function(k){var h=k.querySelector('h3,h4,summary');return h&&/^\s*\d+[.)]/.test(h.textContent)})}
+ function pinned(k){var h=k.querySelector('h3,h4');return h&&/^(Was das für Sie heisst|Mehr dazu|Fazit)/.test(h.textContent.trim())}
+ function nat(k){var o=k.style.alignSelf;k.style.alignSelf='start';var h=k.getBoundingClientRect().height;k.style.alignSelf=o;return h}
+ function layout(g){
+   var kids=[].filter.call(g.children,function(k){return getComputedStyle(k).display!=='none'});
+   kids.forEach(function(k){k.classList.remove('bx-full','bx-2c','bx-cols');k.style.gridColumn=''});
+   g.classList.remove('bx-grid');
+   var c=cols(g); if(c<2)return;
+   g.classList.add('bx-grid');
+   var W=g.getBoundingClientRect().width;
+   for(var it=0;it<6;it++){
+     var hs=kids.map(nat); if(hs.every(function(h){return h<2}))return;
+     // simulate rows in order with dense packing: full items take own row
+     var changed=false,row=[];
+     var rows=[];kids.forEach(function(k,i){if(k.classList.contains('bx-full'))return;row.push(i);if(row.length===c){rows.push(row);row=[]}});if(row.length)rows.push(row);
+     rows.forEach(function(r){if(r.length<2)return;var mx=-1,mi=1e9,im=-1;r.forEach(function(i){if(hs[i]>mx){mx=hs[i];im=i}if(hs[i]<mi)mi=hs[i]});
+       if(mx>mi*1.45&&mx-mi>180&&W>860){var k=kids[im];var cl=null;
+         if(k.querySelector(':scope>figure,:scope>.sb,:scope>a>img,:scope>img,:scope>svg.sb-svg'))cl='bx-2c';else if(!k.querySelector('input,select,button,table,svg,.sb'))cl='bx-cols';
+         if(cl){k.classList.add('bx-full',cl);changed=true}}});
+     if(!changed)break;
+   }
+   // lonely last row: stretch remaining items
+   var rest=kids.filter(function(k){return !k.classList.contains('bx-full')});var left=rest.length%c;
+   if(left&&rest.length>=1){var last=rest.slice(rest.length-left);var span=Math.floor(c/left);
+     if(left===1&&W>860){var k=last[0];if(k.querySelector(':scope>figure,:scope>.sb,:scope>a>img,:scope>img,:scope>svg.sb-svg'))k.classList.add('bx-full','bx-2c');else if(!k.querySelector('input,select,button,table,svg,.sb'))k.classList.add('bx-full','bx-cols')}
+     else if(span>1)last.forEach(function(k){k.style.gridColumn='span '+span})}
+ }
+ var gs=[],busy=false;
+ function run(){if(busy)return;busy=true;gs.forEach(function(g){try{layout(g)}catch(e){}});busy=false}
+ function init(){gs=candidates();var t;var ro=new ResizeObserver(function(){clearTimeout(t);t=setTimeout(run,120)});
+   document.querySelectorAll('main>section').forEach(function(s){ro.observe(s)});window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(run,150)});
+   document.addEventListener('toggle',function(){clearTimeout(t);t=setTimeout(run,60)},true);run();window.__balance=run}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+ window.addEventListener('load',function(){setTimeout(run,300)});
+})();
+</script><script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js");</script></body>
 </html>
