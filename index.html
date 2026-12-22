@@ -1725,7 +1725,7 @@ details.rm[open]>summary{display:none!important}
  addEventListener('scroll',onS,{passive:true});addEventListener('resize',onS);onS();
  // keep active sub pill visible on small screens
  var ns=document.getElementById('navsub');
- if(ns)new MutationObserver(function(){var a=ns.querySelector('a.on,a[aria-current]');if(a&&a.scrollIntoView)a.scrollIntoView({block:'nearest',inline:'center'})}).observe(ns,{subtree:true,attributes:true,attributeFilter:['class','aria-current'],childList:true});
+ if(ns)new MutationObserver(function(){var a=ns.querySelector('a.on,a[aria-current]');if(a&&ns.scrollWidth>ns.clientWidth){var L=a.offsetLeft-(ns.clientWidth-a.offsetWidth)/2;if(Math.abs(ns.scrollLeft-L)>4)ns.scrollLeft=L}}).observe(ns,{subtree:true,attributes:true,attributeFilter:['class','aria-current'],childList:true});
  // glossary tooltips
  var dl=document.querySelectorAll('#glossar dt');var terms=[];
  dl.forEach(function(dt){var dd=dt.nextElementSibling;if(!dd||dd.tagName!=='DD')return;var d=dd.textContent.trim();
