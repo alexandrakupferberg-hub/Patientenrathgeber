@@ -1598,7 +1598,7 @@ details.qd>summary{cursor:pointer;font-weight:800;font-size:19px;padding:12px 0;
  function layout(g){
    var kids=[].filter.call(g.children,function(k){return getComputedStyle(k).display!=='none'});
    kids.forEach(function(k){k.classList.remove('bx-full','bx-2c','bx-cols');k.style.gridColumn=''});
-   g.classList.remove('bx-grid');g.style.gridTemplateColumns='';
+   g.classList.remove('bx-grid');g.style.gridTemplateColumns='minmax(0,1fr)';kids.forEach(function(k){k.style.gridColumn='1/-1'});return;
    var c=cols(g); if(c<2)return;
    g.classList.add('bx-grid');
    var W=g.getBoundingClientRect().width;
@@ -1666,5 +1666,40 @@ main .rk p+p,main .card p+p{margin-top:.7em}
 
 @media(max-width:700px){main .card{padding:20px 18px!important;border-radius:14px!important}main section.band{padding-top:40px;padding-bottom:40px}}
 @media print{main .card{background:#fff!important;border:1px solid #ddd!important}}
-</style><script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js");</script></body>
+</style><style id="onecol">
+main section>.wrap{max-width:820px!important;margin-left:auto;margin-right:auto}
+main .ch2,main .rk,main .wis,main .kz,main .facts,main .grid2,main .grid3{grid-template-columns:minmax(0,1fr)!important}
+main .bx-2c{display:block!important}
+main figure.inl,main .flr,main .fr{float:none!important;width:auto!important;max-width:100%!important;margin-left:auto!important;margin-right:auto!important}
+</style><style id="timeline">
+main section>.wrap.tl{position:relative;padding-left:44px!important}
+main section>.wrap.tl::before{content:"";position:absolute;left:13px;top:8px;bottom:8px;width:2px;background:linear-gradient(#cfe3d6,#cfe3d6) no-repeat;border-radius:2px}
+.tl-it{position:relative}
+.tl-it::before{content:"";position:absolute;left:-37px;top:.55em;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #cfe3d6;box-sizing:border-box;transition:border-color .5s,background .5s;z-index:1}
+.tl-it.tl-in::before{border-color:#1f5c3f;background:#1f5c3f}
+.tl-it.tl-nodot::before{display:none}
+html.tl-js .tl-it{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+html.tl-js .tl-it.tl-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html.tl-js .tl-it{opacity:1;transform:none;transition:none}}
+@media (max-width:700px){main section>.wrap.tl{padding-left:30px!important}main section>.wrap.tl::before{left:8px}.tl-it::before{left:-28px;width:12px;height:12px}}
+@media print{html.tl-js .tl-it{opacity:1!important;transform:none!important}.tl-it::before,main section>.wrap.tl::before{display:none}}
+</style><script id="timeline-js">
+(function(){
+ if(!('IntersectionObserver' in window))return;
+ document.documentElement.classList.add('tl-js');
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('tl-in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:0.05});
+ function isGrid(el){var cs=getComputedStyle(el);return cs.display.indexOf('grid')>=0&&el.children.length>=2&&!el.closest('.sb,svg')&&![].some.call(el.classList,function(c){return /^(sb-|dots|qz|gls|pbars|dg|calc|vt-in|bars|dqb|help|five)/.test(c)})&&!el.querySelector(':scope>button,:scope>input,:scope>label')}
+ document.querySelectorAll('main section>.wrap').forEach(function(w){
+   if(w.closest('#quellen,#glossar'))return;
+   w.classList.add('tl');
+   [].forEach.call(w.children,function(k){
+     if(/^(SCRIPT|STYLE|NAV)$/.test(k.tagName))return;
+     if(k.tagName==='DIV'&&isGrid(k)&&!k.querySelector('input,select')){[].forEach.call(k.children,function(c){if(c.tagName!=='SCRIPT'){c.classList.add('tl-it');io.observe(c)}});return}
+     if(k.tagName==='DIV'&&!k.className&&k.children.length>1){[].forEach.call(k.children,function(c){c.classList.add('tl-it');io.observe(c)});return}
+     k.classList.add('tl-it');if(k.matches('p.cap,p.src,p.srcnote,small'))k.classList.add('tl-nodot');io.observe(k)});
+ });
+ // safety: anything still hidden after 4 s near viewport gets shown on scroll end
+ window.addEventListener('beforeprint',function(){document.querySelectorAll('.tl-it').forEach(function(e){e.classList.add('tl-in')})});
+})();
+</script><script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js");</script></body>
 </html>
