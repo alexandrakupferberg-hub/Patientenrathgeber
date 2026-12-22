@@ -161,17 +161,7 @@ body.tabmode header.hero:not(.show){display:none}
 @media(max-width:760px){.kz{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.facts{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band pale" id="hilfe"><div class="wrap ch2">
-<div>
-<h2>Das Wichtigste in fünf Sätzen</h2>
-<ol class="five">
-<li>Cannabis kommt meist dazu. Es ist ein Versuch auf Zeit, mit einem klaren Ziel.</li>
-<li>Wenig anfangen, langsam steigern, bei der kleinsten Menge bleiben, die hilft.</li>
-<li>Geduld statt nachnehmen: Geschluckt wirkt es erst nach Stunden voll.</li>
-<li>Psychose in der Familie, Sucht, Alter und Auto fahren offen ansprechen.</li>
-<li>Aufhören ist ein geplanter Schritt, kein Scheitern.</li>
-</ol>
-</div>
+<section class="band pale" id="hilfe"><div class="wrap">
 <div>
 <h2 id="u-anlauf" data-sub>Anlaufstellen</h2>
 <ul class="help">
@@ -1413,7 +1403,7 @@ setS('ohne');pick('hst');bpick('geh');setM('s');calc();pickS(1);showMg(0);openHa
 setTimeout(()=>{if(!touched)setS('thc')},1400);
 }
 
-(()=>{const G=[["Start", [["hilfe", "Das Wichtigste"], ["u-anlauf", "Anlaufstellen"]]], ["Passt es für mich?", [["passt", "Für wen geeignet?"], ["u-schmerz", "Bei Schmerzen"], ["u-voraus", "Voraussetzungen"], ["kontra", "Wann nicht geeignet?"], ["beschwerden", "Einzelne Beschwerden"], ["margrit", "Patientenbeispiel"]]], ["Richtig einnehmen", [["menge", "Dosierung"], ["u-oel", "Öl abmessen"], ["u-zuviel", "Zu viel oder zu wenig"], ["u-alltag", "Im Alltag"], ["verlauf", "Wirkungsdauer"], ["u-wege", "Einnahmewege"], ["mein", "Protokolle"]]], ["Sicher bleiben", [["sicherheit", "Nebenwirkungen"], ["u-hilfe", "Wann Hilfe holen"], ["u-ausser", "Ausserhalb der Apotheke"], ["sucht", "Abhängigkeit"], ["fahren", "Strassenverkehr"]]], ["Rezept und Kosten", [["kosten", "Kosten"], ["u-gutsprache", "Kostengutsprache"], ["u-kasse", "Wenn die Kasse nicht zahlt"], ["u-rezept", "Rezept"], ["u-unterwegs", "Unterwegs"]]], ["Wissen über Cannabis", [["koerper", "Wirkung im Körper"], ["u-grundlagen", "THC, CBD, Endocannabinoid-System"], ["u-geschichte", "Geschichte"], ["u-pflanze", "Pflanze und Sorten"], ["u-terpene", "Terpene und Entourage"], ["staunen", "Erstaunliches"]]], ["Mythen und Fakten", [["u-mythen", "Was ist dran?"], ["u-quiz", "Quiz"]]]],SM=[["glossar", "Fachbegriffe"], ["autorin", "Über uns"], ["quellen", "Quellen"]],SECG={"hilfe": 0, "passt": 1, "kontra": 1, "beschwerden": 1, "margrit": 1, "menge": 2, "verlauf": 2, "mein": 2, "sicherheit": 3, "sucht": 3, "fahren": 3, "kosten": 4, "koerper": 5, "kurz": 5, "staunen": 5, "quiz": 6, "glossar": "s0", "autorin": "s1", "quellen": "s2"},sub=document.getElementById('navsub'),M=[...document.querySelectorAll('.navin a')],hero=document.querySelector('header.hero');
+(()=>{const G=[["Start", [["u-anlauf", "Anlaufstellen"]]], ["Passt es für mich?", [["passt", "Für wen geeignet?"], ["u-schmerz", "Bei Schmerzen"], ["u-voraus", "Voraussetzungen"], ["kontra", "Wann nicht geeignet?"], ["beschwerden", "Einzelne Beschwerden"], ["margrit", "Patientenbeispiel"]]], ["Richtig einnehmen", [["menge", "Dosierung"], ["u-oel", "Öl abmessen"], ["u-zuviel", "Zu viel oder zu wenig"], ["u-alltag", "Im Alltag"], ["verlauf", "Wirkungsdauer"], ["u-wege", "Einnahmewege"], ["mein", "Protokolle"]]], ["Sicher bleiben", [["sicherheit", "Nebenwirkungen"], ["u-hilfe", "Wann Hilfe holen"], ["u-ausser", "Ausserhalb der Apotheke"], ["sucht", "Abhängigkeit"], ["fahren", "Strassenverkehr"]]], ["Rezept und Kosten", [["kosten", "Kosten"], ["u-gutsprache", "Kostengutsprache"], ["u-kasse", "Wenn die Kasse nicht zahlt"], ["u-rezept", "Rezept"], ["u-unterwegs", "Unterwegs"]]], ["Wissen über Cannabis", [["koerper", "Wirkung im Körper"], ["u-grundlagen", "THC, CBD, Endocannabinoid-System"], ["u-geschichte", "Geschichte"], ["u-pflanze", "Pflanze und Sorten"], ["u-terpene", "Terpene und Entourage"], ["staunen", "Erstaunliches"]]], ["Mythen und Fakten", [["u-mythen", "Was ist dran?"], ["u-quiz", "Quiz"]]]],SM=[["glossar", "Fachbegriffe"], ["autorin", "Über uns"], ["quellen", "Quellen"]],SECG={"hilfe": 0, "passt": 1, "kontra": 1, "beschwerden": 1, "margrit": 1, "menge": 2, "verlauf": 2, "mein": 2, "sicherheit": 3, "sucht": 3, "fahren": 3, "kosten": 4, "koerper": 5, "kurz": 5, "staunen": 5, "quiz": 6, "glossar": "s0", "autorin": "s1", "quellen": "s2"},sub=document.getElementById('navsub'),M=[...document.querySelectorAll('.navin a')],hero=document.querySelector('header.hero');
 const idx={};G.forEach((g,k)=>g[1].forEach(([id])=>idx[id]='g'+k));SM.forEach(([id],k)=>idx[id]='s'+k);
 const SECS=[...document.querySelectorAll('main>section')];const SG=new Map();let lastG=null;SECS.forEach(sc=>{if(sc.id&&SECG[sc.id]!=null){const g=SECG[sc.id];lastG=typeof g==='number'?'g'+g:g}SG.set(sc,lastG)});
 let lock=0,curG=null,shown=null;
