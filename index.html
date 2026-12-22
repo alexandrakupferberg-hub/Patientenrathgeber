@@ -225,7 +225,7 @@ details.faq>summary{cursor:pointer;font-weight:700;font-size:18px;padding:14px 0
 <p class="note">Die Balken sind eine vereinfachte Einordnung für diese Seite, nach der Ampel im Ratgeber. Mehr zu einzelnen Beschwerden finden Sie im Reiter <a href="#beschwerden">Einzelne Beschwerden</a>.</p>
 
 <div class="hund">
-<div><div class="dots" id="dots" role="img" aria-label="100 Punkte, davon 10 hervorgehoben"></div></div>
+<div><div class="dots" id="dots" role="img" aria-label="100 Personen, davon 10 grün hervorgehoben: sie spürten zusätzlich eine Linderung"></div><p class="dleg"><span><i style="background:#1f5c3f"></i>spürten zusätzlich Linderung (etwa 10 von 100)</span><span><i style="background:#d5dfd8"></i>keine zusätzliche Linderung</span></p></div>
 <div>
 
 <h3 id="u-schmerz" data-sub>Was Sie bei Schmerzen erwarten dürfen</h3>
@@ -751,7 +751,7 @@ B.forEach(b=>b.addEventListener('click',()=>show(b.dataset.k)))})();</script><fi
 <div class="fig" id="brfig"><svg id="br" data-s="ohne" role="img" aria-label="Schema eines Gehirns mit Cannabis-Andockstellen, ohne und mit THC"></svg></div>
 <div class="side">
 <div class="tog" role="group" aria-label="Zustand wählen"><button id="bO" aria-pressed="true">Körpereigen</button><button id="bT" aria-pressed="false">Mit THC</button></div>
-<p id="stxt"></p>
+<p id="stxt"></p><div id="bleg" aria-live="polite"><p class="bl bl-o"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="5" fill="#2e6b45"/></svg><span>Körpereigen: Der Körper öffnet einzelne Schlösser (CB1), genau dort, wo es nötig ist [1].</span></p><p class="bl bl-t"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="5" fill="#e5482b"/></svg><span>Mit THC: THC passt wie ein Nachschlüssel und besetzt Schlösser überall, wo viele hängen [1].</span></p></div>
 <h3 id="mt">Atmung (Hirnstamm)</h3>
 <p id="mp">Im Hirnstamm gibt es nur wenige Andockstellen.</p>
 <div class="chips" role="group" aria-label="Bereich wählen" id="chips"></div>
@@ -1979,5 +1979,21 @@ main ul.req{padding-left:0!important}.req li label{padding:10px 12px;border-radi
  if(n===0)f.innerHTML='Tippen Sie an, was bei Ihnen zutrifft.';
  else if(n<3)f.innerHTML='<b>'+n+' von 3 Punkten treffen zu.</b> Sprechen Sie mit Ihrer Ärztin oder Ihrem Arzt darüber, was noch offen ist.';
  else f.innerHTML='<b>Alle 3 Punkte treffen zu.</b> Ob ein Versuch mit Cannabis für Sie in Frage kommt, entscheiden Sie gemeinsam mit Ihrer Ärztin oder Ihrem Arzt.'}
- document.addEventListener('change',function(e){if(e.target&&/^rq[123]$/.test(e.target.id))u()});})();</script><script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js");</script></body>
+ document.addEventListener('change',function(e){if(e.target&&/^rq[123]$/.test(e.target.id))u()});})();</script><style id="qback">#qbk{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;display:none;padding:12px 18px;border:0;border-radius:24px;background:#1f5c3f;color:#fff;font:600 15px/1 inherit;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#qbk.on{display:block}li.qhl{background:#fdf4dc;transition:background 1s}main a.r{cursor:pointer}</style><script id="qback-js">(function(){var b=document.createElement('button');b.id='qbk';b.type='button';b.textContent='\u2190 Zur\u00fcck zum Text';document.body.appendChild(b);var back=null;
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.r');if(!a)return;var h=a.getAttribute('href')||'';if(!/^#q\d+/.test(h))return;
+ var sec=a.closest('section');var cur=document.querySelector('#navsub a.on')||document.querySelector('.navin a.on');back={el:a,id:cur?(cur.getAttribute('href')||'').slice(1):(sec?sec.id:'')};
+ setTimeout(function(){var t=document.querySelector(h);if(t){document.querySelectorAll('li.qhl').forEach(function(x){x.classList.remove('qhl')});t.classList.add('qhl')}b.classList.add('on')},300)},true);
+b.addEventListener('click',function(){if(!back)return;var x=back;b.classList.remove('on');back=null;try{if(x.id&&window.__nav)__nav.go(x.id,false)}catch(err){}
+ setTimeout(function(){x.el.scrollIntoView({block:'center'});x.el.style.background='#fdf4dc';setTimeout(function(){x.el.style.background=''},1500)},250)});})();</script><style id="ptgrid">main #ptitle{grid-column:1/-1!important}</style><style id="persons">.dots{gap:4px 6px!important;max-width:340px!important;margin:0 auto}
+.dots i{aspect-ratio:20/24!important;border-radius:0!important;-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 24'><circle cx='10' cy='5' r='4.4'/><path d='M2 24v-6.5C2 13.4 5.6 11 10 11s8 2.4 8 6.5V24z'/></svg>") center/contain no-repeat;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 24'><circle cx='10' cy='5' r='4.4'/><path d='M2 24v-6.5C2 13.4 5.6 11 10 11s8 2.4 8 6.5V24z'/></svg>") center/contain no-repeat;background:#d5dfd8!important}
+.dots i.on{background:#1f5c3f!important}
+.dleg{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;margin:12px 0 0;font-size:14px;color:#4a5a51}
+.dleg span{display:inline-flex;align-items:center;gap:6px}.dleg i{display:inline-block;width:12px;height:15px;-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 24'><circle cx='10' cy='5' r='4.4'/><path d='M2 24v-6.5C2 13.4 5.6 11 10 11s8 2.4 8 6.5V24z'/></svg>") center/contain no-repeat;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 24'><circle cx='10' cy='5' r='4.4'/><path d='M2 24v-6.5C2 13.4 5.6 11 10 11s8 2.4 8 6.5V24z'/></svg>") center/contain no-repeat}
+</style><style id="brainleg">#bleg{margin:12px 0 4px}#bleg .bl{display:flex;gap:8px;align-items:flex-start;margin:0;font-size:15px;line-height:1.5;color:#22302a}#bleg svg{flex:0 0 18px;margin-top:3px}
+#bleg .bl-t{display:none}.netbox:has(#br[data-s=thc]) #bleg .bl-o{display:none}.netbox:has(#br[data-s=thc]) #bleg .bl-t{display:flex}
+#br[data-s=ohne] .rc.eo{fill:#2e6b45;stroke:#2e6b45}#br .rc{transition:fill .5s,stroke .5s}
+#br[data-s=thc] .rc{stroke:#fff;stroke-width:.6}</style><script id="brainleg-js">(function(){var br=document.getElementById('br');if(!br)return;function tick(){var a=br.querySelectorAll('.rc');a.forEach(function(c){c.classList.remove('eo')});if(br.dataset.s!=='ohne'||!a.length)return;for(var i=0;i<7;i++){a[Math.floor(Math.random()*a.length)].classList.add('eo')}}
+setInterval(tick,1400);tick();
+var bl=document.getElementById('bleg');function sync(){if(!bl)return;var t=br.dataset.s==='thc';bl.querySelector('.bl-o').style.display=t?'none':'flex';bl.querySelector('.bl-t').style.display=t?'flex':'none'}new MutationObserver(sync).observe(br,{attributes:true,attributeFilter:['data-s']});sync()})();</script><script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js");</script></body>
 </html>
