@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 560" width="1060" height="560" font-family="Arial,sans-serif">
+<rect x="10" y="10" width="333" height="540" rx="22" fill="#eef5f0"/>
+<rect x="363" y="10" width="334" height="540" rx="22" fill="#eef5f0"/>
+<rect x="717" y="10" width="333" height="540" rx="22" fill="#eef5f0"/>
+<!-- 1 Puls -->
+<g transform="translate(176 230)">
+<path d="M0 95 C-60 50 -110 15 -110 -35 C-110 -75 -80 -100 -48 -100 C-25 -100 -8 -86 0 -68 C8 -86 25 -100 48 -100 C80 -100 110 -75 110 -35 C110 15 60 50 0 95Z" fill="#cfe3d6" stroke="#1f5c3f" stroke-width="4" stroke-linejoin="round"/>
+<path d="M-130 -10 H-62 L-44 -48 L-22 34 L0 -74 L20 -10 H130" fill="none" stroke="#1f5c3f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M118 -70 V-150 M96 -126 L118 -152 L140 -126" fill="none" stroke="#5fa47e" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="176" y="440" text-anchor="middle" font-size="28" font-weight="700" fill="#22302a">Puls schneller</text>
+<!-- 2 Blutdruck: Messgerät mit Manschette -->
+<g transform="translate(530 220)">
+<path d="M-120 40 A120 120 0 0 1 120 40" fill="none" stroke="#cfe3d6" stroke-width="30"/>
+<path d="M-120 40 A120 120 0 0 1 -60 -64" fill="none" stroke="#9fd1b4" stroke-width="30"/>
+<path d="M60 -64 A120 120 0 0 1 120 40" fill="none" stroke="#5fa47e" stroke-width="30"/>
+<g stroke="#1f5c3f" stroke-width="4" stroke-linecap="round"><path d="M-104 40h16M104 40h-16M0 -76v16M-74 -46l11 11M74 -46l-11 11"/></g>
+<path d="M0 40 L-58 -22" stroke="#22302a" stroke-width="8" stroke-linecap="round"/>
+<path d="M0 40 L58 -22" stroke="#22302a" stroke-width="8" stroke-linecap="round" stroke-dasharray="14 10"/>
+<circle cx="0" cy="40" r="15" fill="#1f5c3f"/>
+<path d="M-50 -112 A110 110 0 0 1 50 -112" fill="none" stroke="#1f5c3f" stroke-width="6" stroke-linecap="round"/>
+<path d="M38 -128 L60 -108 L32 -100 Z" fill="#1f5c3f"/>
+<rect x="-70" y="78" width="140" height="56" rx="14" fill="#cfe3d6" stroke="#1f5c3f" stroke-width="3"/>
+<path d="M-40 106h80" stroke="#1f5c3f" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/>
+</g>
+<text x="530" y="440" text-anchor="middle" font-size="28" font-weight="700" fill="#22302a">Blutdruck ändert sich</text>
+<!-- 3 Schwindel beim Aufstehen: Person steht vom Bett auf -->
+<g transform="translate(883 0)">
+<rect x="-150" y="300" width="150" height="36" rx="10" fill="#cfe3d6" stroke="#1f5c3f" stroke-width="3"/>
+<rect x="-150" y="286" width="46" height="18" rx="9" fill="#f7faf8" stroke="#1f5c3f" stroke-width="3"/>
+<path d="M-142 336v40M-8 336v40" stroke="#1f5c3f" stroke-width="6" stroke-linecap="round"/>
+<g transform="rotate(8 60 380)">
+<circle cx="52" cy="132" r="30" fill="#cfe3d6" stroke="#1f5c3f" stroke-width="3.5"/>
+<path d="M22 180 C22 164 34 160 52 160 C70 160 82 164 82 180 L86 270 L18 270 Z" fill="#7fb38f" stroke="#1f5c3f" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M30 270 L26 376 M74 270 L80 376" stroke="#1f5c3f" stroke-width="14" stroke-linecap="round"/>
+<path d="M78 178 C104 170 108 138 86 116" fill="none" stroke="#1f5c3f" stroke-width="11" stroke-linecap="round"/>
+<path d="M26 182 C2 210 -8 236 -12 262" fill="none" stroke="#1f5c3f" stroke-width="11" stroke-linecap="round"/>
+</g>
+<path d="M40 74 c-14 -2 -18 -18 -4 -22 c18 -4 26 16 12 26 c-20 14 -44 -4 -36 -26 c8 -22 42 -26 56 -4" fill="none" stroke="#5fa47e" stroke-width="5" stroke-linecap="round"/>
+<path d="M104 104 l12 -8 M110 128 l14 -2 M-6 108 l-12 -8" stroke="#5fa47e" stroke-width="5" stroke-linecap="round"/>
+</g>
+<text x="883" y="440" text-anchor="middle" font-size="28" font-weight="700" fill="#22302a">Schwindel, Aufstehen</text>
+</svg>
