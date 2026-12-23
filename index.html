@@ -961,24 +961,22 @@ B.forEach(b=>b.addEventListener('click',()=>show(b.dataset.k)))})();</script><fi
 <input id="glq" class="glq" type="search" placeholder="Begriff suchen, zum Beispiel THC" aria-label="Fachbegriff suchen">
 <dl class="gls" id="gls"></dl>
 </div></section>
-<section class="band" id="autorin" aria-label="Über uns"><div class="wrap au">
-<img src="img/autorin.jpg" alt="Porträt von Dr. Alexandra Kupferberg" width="160" height="200" loading="lazy">
-<div>
+<section class="band" id="autorin" aria-label="Über uns"><div class="wrap">
 <h2>Über uns</h2>
-<h3 style="margin:0 0 10px">Die Autorin</h3>
+<div class="au2">
+<div class="aucol"><img src="img/autorin.jpg" alt="Porträt von Dr. Alexandra Kupferberg" width="160" height="200" loading="lazy">
+<h3>Die Autorin</h3>
 <p>Dr. Alexandra Kupferberg ist Neurowissenschaftlerin. Sie hat an der Ludwig-Maximilians-Universität München, an den Universitären Psychiatrischen Diensten Bern und an der Universität Freiburg (Schweiz) geforscht.</p>
 <p>In ihren Fachartikeln geht es um die Biologie psychischer Erkrankungen: wie eine Depression das Zusammenleben mit anderen verändert, wie der Vagusnerv Darm und Gehirn verbindet, wie neuere Behandlungen wie Ketamin oder Psychedelika auf das Sozialverhalten bei Depression wirken und warum es für das Gehirn eine Rolle spielt, mit wem wir essen. Ausserdem wirkt sie an Sachbüchern mit, zum Beispiel an «Die Darm-Hirn-Connection» von Gregor Hasler.</p>
 <p>Als Referentin für medizinisches Cannabis schult sie Ärztinnen, Ärzte und Apotheken. Diesen Ratgeber hat sie selbst erstellt. Grundlage sind ihre Publikationen, ihre Vorträge, eine eigene Literaturrecherche und ihre selbst entwickelte Fachschulung [1].</p>
 <p class="aui">Unabhängigkeit: Für die Erstellung dieses Ratgebers gab es weder Geld noch andere Unterstützung. Hersteller, Apotheken und andere Firmen hatten keinen Einfluss auf den Inhalt. Es gibt keine Vergütung, die von Verkauf, Verschreibung oder Vermittlung abhängt.</p>
 <p class="aui">Interessenbindungen: Die Autorin hat von verschiedenen Cannabisfirmen Honorare für Advisory Boards (Beratungsgremien) und für medizinische Fortbildungen erhalten. Die Fortbildungen waren produktneutral: Sie handelten vom Einsatz von Cannabis in der ärztlichen Praxis, nicht von bestimmten Produkten. MedCan erhält kein Geld von Herstellern oder Apotheken.</p>
 </div>
-</div>
-<div class="wrap au" id="durchsicht" style="margin-top:32px">
-<img src="img/nicolai_berardi.jpg" alt="Porträt von Nicolai Berardi" width="160" height="200" loading="lazy">
-<div>
-<h3 style="margin:0 0 10px">Mitwirkung</h3>
+<div class="aucol" id="durchsicht"><img src="img/nicolai_berardi.jpg" alt="Porträt von Nicolai Berardi" width="160" height="200" loading="lazy">
+<h3>Mitwirkung</h3>
 <p>Prakt. med. Nicolai Berardi beschäftigt sich seit mehreren Jahren intensiv mit der medizinischen Anwendung von Cannabis und hat in dieser Zeit mehrere tausend Patientinnen und Patienten begleitet. Neben seiner ärztlichen Tätigkeit engagiert er sich als Unternehmer in der Telemedizin und der Weiterentwicklung der medizinischen Cannabisversorgung in der Schweiz.</p>
 <p>Mit seiner klinischen Erfahrung und seinem Blick für die Fragen, die Patientinnen und Patienten im Alltag beschäftigen, hat er wertvolle Anregungen zur Gestaltung dieses Ratgebers eingebracht. Seine Mitwirkung erfolgte unentgeltlich und in persönlicher Funktion.</p>
+</div>
 </div>
 </div></section>
 
@@ -2144,7 +2142,7 @@ addEventListener('load',sch);sch()})();
 document.querySelectorAll('main svg.mobv,main svg.hasmob').forEach(s=>s.dataset.bdone='1');</script><style id="herz2">@media(max-width:700px){main figure.inl img[src="img/risiko_herz3.jpg"]{max-height:none!important;width:100%!important;max-width:380px!important}}main figure.inl img[src="img/risiko_herz3.jpg"]{border:0!important;background:none!important}</style><style id="vrax">.vraxm{display:none}@media(max-width:700px){p.vraxm{display:block;font-size:14px;color:#5f6f66;margin:6px 0 10px!important}}</style><script id="hgapj">(function(){var T=32;
 function vis(e){var r=e.getBoundingClientRect();return r.height>0&&r.width>0}
 function run(){var root=document.querySelector('main');if(!root)return;
-var hs=[].slice.call(root.querySelectorAll('h2,h3,h4')).filter(function(h){return h.id!='ptitle'&&!h.closest('svg')&&!h.closest('nav')&&!h.closest('summary')&&vis(h)});
+var hs=[].slice.call(root.querySelectorAll('h2,h3,h4')).filter(function(h){return h.id!='ptitle'&&!h.closest('.aucol')&&!h.closest('svg')&&!h.closest('nav')&&!h.closest('summary')&&vis(h)});
 var cs=[].slice.call(root.querySelectorAll('p,figure,figcaption,img,svg,ul,ol,table,.card,details,h2,h3,h4,.src,button')).filter(function(e){return !(e.tagName!='svg'&&e.closest('svg'))&&vis(e)});
 hs.forEach(function(h){var ht=h.getBoundingClientRect(),bb=-1e9,best=null;
  cs.forEach(function(e){if(e===h||h.contains(e)||e.contains(h))return;var r=e.getBoundingClientRect();if(r.bottom<=ht.top+1&&r.right>ht.left+2&&r.left<ht.right-2&&r.bottom>bb){bb=r.bottom;best=e}});
@@ -2159,5 +2157,5 @@ addEventListener('load',function(){setTimeout(go,300);setTimeout(go,1200)});addE
 document.addEventListener('toggle',function(){setTimeout(go,50)},true);
 var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){document.querySelectorAll('main h2,main h3,main h4').forEach(function(h){h.style.removeProperty('margin-top')});go()},200)});
 })();</script>
-<style id="chw">main picture.chw{display:block;margin:18px 0 0}main picture.chw img{display:block;width:100%!important;max-width:620px!important;height:auto;border:0!important;background:none!important}@media(max-width:700px){main picture.chw img{max-width:380px!important}}</style><style id="tpb">main div.card.card:has(>img.tpb)>p{max-width:620px!important}main div.card.card:has(>img.tpb){display:block!important}main div.card>img.tpic.tpb{display:block!important;width:100%!important;max-width:300px!important;max-height:240px!important;height:auto!important;object-fit:contain;object-position:left top!important;margin:12px 0 0!important}</style><style id="stimg">main #staunen figure img,main #staunen figure img.foto1{display:block!important;width:100%!important;max-width:620px!important;height:auto!important;max-height:none!important;object-fit:contain!important;margin-left:0!important;margin-right:auto!important;border:0!important;background:none!important;border-radius:0!important}</style><script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js");</script></body>
+<style id="chw">main picture.chw{display:block;margin:18px 0 0}main picture.chw img{display:block;width:100%!important;max-width:620px!important;height:auto;border:0!important;background:none!important}@media(max-width:700px){main picture.chw img{max-width:380px!important}}</style><style id="tpb">main div.card.card:has(>img.tpb)>p{max-width:620px!important}main div.card.card:has(>img.tpb){display:block!important}main div.card>img.tpic.tpb{display:block!important;width:100%!important;max-width:300px!important;max-height:240px!important;height:auto!important;object-fit:contain;object-position:left top!important;margin:12px 0 0!important}</style><style id="stimg">main #staunen figure img,main #staunen figure img.foto1{display:block!important;width:100%!important;max-width:620px!important;height:auto!important;max-height:none!important;object-fit:contain!important;margin-left:0!important;margin-right:auto!important;border:0!important;background:none!important;border-radius:0!important}</style><style id="au2">#autorin>.wrap{max-width:1000px!important}#autorin .au2{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:56px;row-gap:40px;align-items:start;margin-top:8px}#autorin .au2>.aucol{min-width:0;grid-column:auto!important}#autorin .aucol img{width:160px!important;height:200px!important;object-fit:cover;border-radius:14px;display:block;margin:0!important}#autorin .aucol h3{margin:24px 0 10px!important}#autorin .aucol p{max-width:none!important}@media(max-width:900px){#autorin .au2{grid-template-columns:minmax(0,1fr)!important}#autorin .aucol img{width:120px!important;height:150px!important}}</style><script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js");</script></body>
 </html>
