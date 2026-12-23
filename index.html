@@ -159,7 +159,7 @@ body.tabmode header.hero:not(.show){display:none}
 <header class="hero band"><div class="wrap">
 <h1>Medizinisches Cannabis verstehen</h1>
 <p class="lead">Ein Ratgeber für Patientinnen und Patienten und für alle, die mehr wissen möchten. Wo stehen Sie gerade?</p>
-<div class="start3"><a href="#passt"><b>Ich überlege noch</b><span>Kommt Cannabis für mich in Frage?</span></a><a href="#menge"><b>Ich habe ein Rezept</b><span>So nehmen Sie es richtig ein</span></a><a href="#sicherheit"><b>Ich nehme es schon</b><span>Worauf Sie achten sollten</span></a></div>
+<div class="start3"><a href="#passt"><b>Ich überlege noch</b><span>Kommt medizinisches Cannabis für mich in Frage?</span></a><a href="#menge"><b>Ich habe ein Rezept</b><span>So nehmen Sie es richtig ein</span></a><a href="#sicherheit"><b>Ich nehme es schon</b><span>Worauf Sie achten sollten</span></a></div>
 <p class="more2">Mehr wissen: <a href="#koerper">Wissen über Cannabis</a> · <a href="#quiz">Mythen und Fakten</a></p><p class="pdflink"><a id="pdfdl" href="downloads/Patientenratgeber_komplett.pdf" target="_blank" rel="noopener">Ratgeber als PDF herunterladen</a> <span id="pdfm" style="display:block;font-size:15px;color:#4b5a51"></span></p>
 </div></header>
 
@@ -233,7 +233,7 @@ details.faq>summary{cursor:pointer;font-weight:700;font-size:18px;padding:14px 0
 @media(max-width:760px){.howto{grid-template-columns:minmax(0,1fr)}.chb{padding-left:0}.amp li{grid-template-columns:4.5em minmax(0,1fr)}.amp li>span:last-child{grid-column:2}.nf,.icons{grid-template-columns:minmax(0,1fr)}.gimg.r3>div{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <section class="band pale" id="passt"><div class="wrap">
-<h2 class="dup-title">Kommt Cannabis für mich in Frage?</h2>
+<h2 class="dup-title">Kommt medizinisches Cannabis für mich in Frage?</h2>
 <p class="intro">Cannabis ist selten der Hauptdarsteller. Meist kommt es dazu, wenn andere Behandlungen nicht genug helfen, und ersetzt sie in der Regel nicht [1]. Wie gut es wirkt, hängt stark davon ab, worunter Sie leiden.</p>
 <div class="ev" id="amp"></div>
 <p class="note">Die Balken sind eine vereinfachte Einordnung für diese Seite, nach der Ampel im Ratgeber. Mehr zu einzelnen Beschwerden finden Sie im Reiter <a href="#beschwerden">Einzelne Beschwerden</a>.</p>
@@ -1186,12 +1186,12 @@ const WG=[["Der Rücken, der nicht mitmacht", ["Werner, 64, hat 40 Jahre lang Br
 
 /* Ampel als Karten */
 const AMP=[
- [4,'Zugelassen','Muskelkrämpfe (Spastik) bei Multipler Sklerose und bestimmte seltene schwere Epilepsien (Lennox-Gastaut-Syndrom, Dravet-Syndrom, tuberöse Sklerose). Dafür gibt es in der Schweiz zugelassene Fertigarzneimittel. Bei MS-Krämpfen ging es in einer Studie 77 von 100 Personen deutlich besser, mit Scheinmedikament 32 von 100; alle hatten zuvor in einer Testphase gut auf das Mittel angesprochen [2][3][28].','Muskelkrämpfe bei MS, Epilepsie'],
- [3,'Hilft als Ergänzung','Übelkeit durch Chemotherapie, wenn die üblichen Mittel nicht reichen. Mit einem Cannabis-Extrakt hatten 24 von 100 kein Erbrechen und brauchten keine Notfallmittel, mit Scheinmedikament 8 von 100. Cannabis behandelt den Krebs nicht [14][15].','Übelkeit bei Chemotherapie'],
- [2,'Hilft ein wenig','Lang dauernde Schmerzen, vor allem Nervenschmerzen; je nach Produkt. Präparate mit THC und CBD zusammen helfen vielleicht etwas mehr Menschen. Reines CBD zeigte keine klare Wirkung [17][18][19].','Lang dauernde Schmerzen'],
- [2,'Einzelne gute Studien','Migräne-Anfall (verdampfte Blüten, Studie mit 92 Personen), Rückenschmerzen (ein bestimmter Extrakt) und Schlaf bei Menschen mit Schmerzen. Das heisst nicht, dass jedes Öl oder jede Blüte so wirkt [1][19][20][21].','Migräne, Rücken, Schlaf bei Schmerz'],
- [0,'Nicht belegt','Angst, Depression, Folgen eines Traumas, Psychose, Demenz, Wechseljahre. Bei Fibromyalgie gibt es erste Hinweise aus einer kleinen Studie. THC kann Angst sogar auslösen [1][22][23][78].','Angst, Depression, Demenz, Wechseljahre']];
-$('#amp').innerHTML=AMP.map(([l,lv,p,h])=>`<div class="card${l?'':' no'}"><h3>${h}</h3><div class="meter" aria-hidden="true">${[1,2,3,4].map(i=>`<i class="${i<=l?'on':''}"></i>`).join('')}</div><p class="lvl">${lv}</p><p>${p}</p></div>`).join('')+'<a class="card" href="#beschwerden" style="text-decoration:none;color:inherit;background:var(--band);color:#fff;border:0"><h3>Ihre Beschwerde fehlt?</h3><p>Schlaf, Rücken, Migräne, Wechseljahre, Demenz, Appetit, ADHS, Parkinson, unruhige Beine, Palliativmedizin, Fibromyalgie: Der Abschnitt «Einzelne Beschwerden» beantwortet die häufigsten Fragen.</p><p style="margin-top:12px;font-weight:800">Zu den Beschwerden</p></a>';
+ [4,'Zugelassen','Wenn Muskeln bei Multipler Sklerose verkrampfen (Spastik), und bei bestimmten seltenen, schweren Epilepsien (Lennox-Gastaut-Syndrom, Dravet-Syndrom, tuberöse Sklerose), ist die Lage am klarsten: Dafür gibt es in der Schweiz zugelassene Fertigarzneimittel. Bei MS-Krämpfen ging es in einer Studie 77 von 100 Personen deutlich besser, mit Scheinmedikament 32 von 100. Alle hatten zuvor in einer Testphase gut auf das Mittel angesprochen [2][3][28].','Muskelkrämpfe bei MS, Epilepsie'],
+ [3,'Hilft als Ergänzung','Manchmal reichen die üblichen Mittel gegen die Übelkeit bei einer Chemotherapie nicht. Dann kann Cannabis als Ergänzung helfen: Mit einem Cannabis-Extrakt hatten 24 von 100 kein Erbrechen und brauchten keine Notfallmittel, mit Scheinmedikament 8 von 100. Den Krebs selbst behandelt Cannabis nicht [14][15].','Übelkeit bei Chemotherapie'],
+ [2,'Hilft ein wenig','Schmerzen, die nicht mehr gehen, vor allem wenn ein Nerv selbst gereizt ist: Hier hilft Cannabis manchen ein wenig, je nach Produkt. Mittel mit THC und CBD zusammen erreichen vielleicht etwas mehr Menschen. Reines CBD hat in Studien keine klare Wirkung gezeigt [17][18][19].','Lang dauernde Schmerzen'],
+ [2,'Einzelne gute Studien','Für einige Beschwerden gibt es einzelne gute Studien: beim Migräne-Anfall (verdampfte Blüten, Studie mit 92 Personen), bei Rückenschmerzen (ein bestimmter Extrakt) und beim Schlaf von Menschen mit Schmerzen. Eine gute Studie ist aber kein Freibrief: Nicht jedes Öl und nicht jede Blüte wirkt so [1][19][20][21].','Migräne, Rücken, Schlaf bei Schmerz'],
+ [0,'Nicht belegt','Bei Angst, Depression, Folgen eines Traumas, Psychose, Demenz und in den Wechseljahren fehlen die Belege. Bei Fibromyalgie gibt es erste Hinweise aus einer kleinen Studie. Und Vorsicht: THC kann Angst sogar auslösen [1][22][23][78].','Angst, Depression, Demenz, Wechseljahre']];
+$('#amp').innerHTML=AMP.map(([l,lv,p,h])=>`<div class="card${l?'':' no'}"><h3>${h}</h3><div class="meter" aria-hidden="true">${[1,2,3,4].map(i=>`<i class="${i<=l?'on':''}"></i>`).join('')}</div><p class="lvl">${lv}</p><p>${p}</p></div>`).join('')+'<a class="card" href="#beschwerden" style="text-decoration:none;background:#eef5f1;color:#10291c;border:0;border-left:4px solid #1f5c3f"><h3>Ihre Beschwerde fehlt?</h3><p>Schlaf, Rücken, Migräne, Wechseljahre, Demenz, Appetit, ADHS, Parkinson, unruhige Beine, Palliativmedizin, Fibromyalgie: Der Abschnitt «Einzelne Beschwerden» beantwortet die häufigsten Fragen.</p><p style="margin-top:12px;font-weight:800;color:#1f5c3f">Zu den Beschwerden ›</p></a>';
 
 /* 100 Punkte */
 $('#dots').innerHTML=Array.from({length:100},()=>'<i></i>').join('');
